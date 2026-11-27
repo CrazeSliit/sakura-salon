@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
+import Title from "./Title";
 
 const PHASES = [
   { name: "Breathe in…", seconds: 4, scale: 1 },
@@ -47,10 +48,7 @@ export default function BreathLab() {
     <section id="lab" className="section section--ink2">
       <div className="container split split--center">
         <Reveal className="stack" style={{ gap: 24 }}>
-          <p className="eyebrow" style={{ margin: 0 }}>
-            The calm lab
-          </p>
-          <h2 className="h-sec">Breathe with us.</h2>
+          <Title overline="The calm lab" lines={["Breathe in.", "Breathe out."]} />
           <p className="lead">
             Enter the calm before you arrive. Follow the blossom: breathe in as it opens, hold, and breathe out as it
             closes.

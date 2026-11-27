@@ -20,6 +20,8 @@ npm run build && npm start
 | Sections | `components/*.tsx` (one file per section) |
 | Booking form endpoint | `app/api/contact/route.ts` |
 | Privacy / Terms | `app/privacy`, `app/terms` |
+| Motion tokens + live demos (`/motion`) | `app/motion`, `components/MotionDemo.tsx` |
+| Two-line headline / text-roll helpers | `components/Title.tsx`, `components/Roll.tsx` |
 
 ## Sections
 

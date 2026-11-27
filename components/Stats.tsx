@@ -18,7 +18,7 @@ function Counter({ to }: { to: number }) {
         io.disconnect();
         const start = performance.now();
         const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / 1400);
+          const t = Math.min(1, (now - start) / 1200);
           setValue(Math.round(to * (1 - Math.pow(1 - t, 3))));
           if (t < 1) raf = requestAnimationFrame(tick);
         };

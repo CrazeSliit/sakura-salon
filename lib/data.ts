@@ -215,3 +215,14 @@ export const bookingChoices = [
   "Lashes & brows",
   "Not sure yet",
 ];
+
+export const perks = [
+  "Free consultation",
+  "Open 7 days",
+  "Warm herbal tea",
+  "Gift vouchers",
+  "Organic oils",
+  "Quiet private rooms",
+  "Walk-ins welcome",
+  "Aftercare advice",
+];

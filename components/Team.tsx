@@ -5,6 +5,7 @@ import { useState } from "react";
 import { team, testimonials } from "@/lib/data";
 import { Person } from "./Icons";
 import Reveal from "./Reveal";
+import Title from "./Title";
 
 function Badge({ m }: { m: (typeof team)[number] }) {
   const [flipped, setFlipped] = useState(false);
@@ -60,10 +61,7 @@ export default function Team() {
     <section id="team" className="section">
       <div className="container">
         <div className="split split--end section-head">
-          <Reveal>
-            <p className="eyebrow">Our team</p>
-            <h2 className="h-sec">The hands behind the calm.</h2>
-          </Reveal>
+          <Title overline="Our team" lines={["The hands.", "Behind the calm."]} />
           <Reveal delay={120}>
             <p className="lead">
               A professional team with years of experience, caring for you from the first consultation to the last cup
@@ -73,14 +71,14 @@ export default function Team() {
         </div>
         <div className="grid-3">
           {team.map((m, i) => (
-            <Reveal key={m.id} delay={i * 120}>
+            <Reveal key={m.id} delay={i * 80}>
               <Badge m={m} />
             </Reveal>
           ))}
         </div>
         <div className="grid-3 quotes">
           {testimonials.map((t, i) => (
-            <Reveal as="figure" key={t.name} delay={i * 120} className="quote">
+            <Reveal as="figure" key={t.name} delay={i * 80} className="quote">
               <blockquote>“{t.quote}”</blockquote>
               <figcaption>
                 <strong>{t.name}</strong> <span>· {t.role}</span>

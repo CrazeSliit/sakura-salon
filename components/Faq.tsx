@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { contact, faqs } from "@/lib/data";
 import { Plus } from "./Icons";
 import Reveal from "./Reveal";
+import Title from "./Title";
 
 export default function Faq() {
   const [open, setOpen] = useState(0);
@@ -13,8 +14,7 @@ export default function Faq() {
     <section id="faq" className="section section--paper">
       <div className="container split">
         <Reveal>
-          <p className="eyebrow">Questions</p>
-          <h2 className="h-sec">Gently answered.</h2>
+          <Title overline="Questions" lines={["Ask freely.", "Gently answered."]} />
           <p className="lead" style={{ marginTop: 20 }}>
             Anything else? Call us on <a href={contact.phoneHref} style={{ color: "var(--sakura-deep)" }}>{contact.phone}</a>.
           </p>

@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { rituals } from "@/lib/data";
-import { ArrowUpRight } from "./Icons";
+import { ArrowRight, ArrowUpRight } from "./Icons";
 import Reveal from "./Reveal";
+import Roll from "./Roll";
+import Title from "./Title";
 
 export default function Rituals() {
   const [main, ...rest] = rituals;
@@ -9,12 +11,10 @@ export default function Rituals() {
     <section id="rituals" className="section section--paper rituals">
       <div className="container">
         <div className="rituals__head">
-          <Reveal>
-            <p className="eyebrow">Signature rituals</p>
-            <h2 className="h-sec">A little of what we do.</h2>
-          </Reveal>
+          <Title overline="Signature rituals" lines={["Our rituals.", "Your pace."]} />
           <a className="btn btn--ink" href="#contact">
-            View all packages
+            <Roll>View all packages</Roll>
+            <ArrowRight />
           </a>
         </div>
 
@@ -33,8 +33,8 @@ export default function Rituals() {
                 <p>{main.description}</p>
                 <span className="ritual__foot">
                   <span className="price">{main.price}</span>
-                  <span style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
-                    Book this ritual <ArrowUpRight />
+                  <span className="nudge" style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
+                    <Roll>Book this ritual</Roll> <ArrowUpRight />
                   </span>
                 </span>
               </div>
@@ -59,7 +59,7 @@ export default function Rituals() {
                 </div>
               );
               return (
-                <Reveal key={r.id} delay={(i + 1) * 120} style={{ flex: 1, display: "flex" }}>
+                <Reveal key={r.id} delay={(i + 1) * 80} style={{ flex: 1, display: "flex" }}>
                   <a href="#contact" data-ritual={r.name} className={`ritual ritual--side ${i === 0 ? "ritual--white" : "ritual--matcha"}`}>
                     {i === 0 ? (
                       <>

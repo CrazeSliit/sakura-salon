@@ -1,21 +1,18 @@
 import Image from "next/image";
 import { hero, rituals } from "@/lib/data";
 import { ArrowRight } from "./Icons";
+import Roll from "./Roll";
 
 const lowest = rituals.reduce((a, b) => (Number(b.price.slice(1)) < Number(a.price.slice(1)) ? b : a));
 const minutes = rituals.map((r) => r.minutes);
 
-function Words({ text, start = 0, className }: { text: string; start?: number; className?: string }) {
+function Line({ text, delay, className }: { text: string; delay: number; className?: string }) {
   return (
-    <>
-      {text.split(" ").map((w, i) => (
-        <span className="word" key={i}>
-          <span className={className} style={{ animationDelay: `${start + i * 90}ms` }}>
-            {w}
-          </span>{" "}
-        </span>
-      ))}
-    </>
+    <span className="line line--load">
+      <span className={className} style={{ animationDelay: `${delay}ms` }}>
+        {text}
+      </span>
+    </span>
   );
 }
 
@@ -24,13 +21,13 @@ export default function Hero() {
     <section id="home" className="hero">
       <div className="container hero__grid">
         <div className="stack hero__copy">
-          <span className="badge fade-up" style={{ animationDelay: "0ms" }}>
+          <p className="eyebrow eyebrow--dot fade-up" style={{ animationDelay: "0ms" }}>
             <span className="dot" />
             Japanese head spa · Nails · Lashes · Brows
-          </span>
-          <h1 className="display">
-            <Words text="Where beauty" start={120} />
-            <Words text="blooms." start={320} className="accent" />
+          </p>
+          <h1 className="display lines">
+            <Line text="Where beauty" delay={160} />
+            <Line text="blooms." delay={280} className="accent" />
           </h1>
           <p className="lead fade-up" style={{ animationDelay: "550ms" }}>
             A cozy retreat for relaxation and rejuvenation. Japanese head spa rituals and bespoke beauty care, designed to
@@ -38,10 +35,10 @@ export default function Hero() {
           </p>
           <div className="hero__ctas fade-up" style={{ animationDelay: "650ms" }}>
             <a className="btn btn--pink" href="#contact">
-              Book a ritual <ArrowRight />
+              <Roll>Book a ritual</Roll> <ArrowRight />
             </a>
             <a className="btn btn--line" href="#rituals">
-              See the rituals
+              <Roll>See the rituals</Roll>
             </a>
           </div>
           <div className="hero__facts fade-up" style={{ animationDelay: "750ms" }}>

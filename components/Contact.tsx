@@ -1,17 +1,13 @@
 import { contact } from "@/lib/data";
 import BookingForm from "./BookingForm";
 import Reveal from "./Reveal";
+import Title from "./Title";
 
 export default function Contact() {
   return (
     <section id="contact" className="section">
       <div className="container">
-        <Reveal style={{ marginBottom: 64 }}>
-          <p className="eyebrow">Book your visit</p>
-          <h2 className="display display--sm">
-            Let your beauty <span className="accent">bloom.</span>
-          </h2>
-        </Reveal>
+        <Title overline="Book your visit" lines={["Let your beauty", "bloom."]} size="display" className="title--gap" />
         <div className="split">
           <Reveal className="stack" style={{ gap: 28 }}>
             <p className="lead">

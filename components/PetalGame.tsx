@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
+import Title from "./Title";
 
 type Petal = { x: number; y: number; vy: number; sway: number; phase: number; rot: number; size: number; color: string };
 type Splash = { x: number; y: number; life: number; text: string };
@@ -231,8 +232,7 @@ export default function PetalGame() {
       <div className="container">
         <div className="split split--end section-head" style={{ marginBottom: 40 }}>
           <Reveal>
-            <p className="eyebrow">Take five</p>
-            <h2 className="h-sec">Catch the falling petals.</h2>
+            <Title overline="Take five" lines={["Catch a petal.", "Make a wish."]} />
           </Reveal>
           <Reveal delay={120}>
             <p className="lead">

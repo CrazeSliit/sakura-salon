@@ -1,23 +1,22 @@
 import Image from "next/image";
 import { services } from "@/lib/data";
 import Reveal from "./Reveal";
+import Roll from "./Roll";
+import Title from "./Title";
 
 export default function Services() {
   return (
     <section id="services" className="section">
       <div className="container">
         <div className="split split--end section-head">
-          <Reveal>
-            <p className="eyebrow">What we do</p>
-            <h2 className="h-sec">From the scalp to the final detail.</h2>
-          </Reveal>
+          <Title overline="What we do" lines={["From the scalp.", "To the final detail."]} tone="soft" />
           <Reveal delay={120}>
             <p className="lead">Find your starting point.</p>
           </Reveal>
         </div>
         <div className="grid-4">
           {services.map((s, i) => (
-            <Reveal as="article" key={s.title} delay={i * 100} className="service">
+            <Reveal as="article" key={s.title} delay={i * 80} className="service">
               <div className="service__img zoom">
                 <Image src={s.image.src} alt={s.image.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 25vw" className="cover" />
               </div>
@@ -31,7 +30,7 @@ export default function Services() {
                   ))}
                 </ul>
                 <a className="link-arrow" href={s.cta.href} data-ritual={s.cta.href === "#contact" ? s.choice : undefined}>
-                  {s.cta.label} →
+                  <Roll>{s.cta.label}</Roll> <span className="link-arrow__icon">→</span>
                 </a>
               </div>
             </Reveal>
